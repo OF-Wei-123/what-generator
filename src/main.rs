@@ -1,5 +1,4 @@
-//此项目将不再维护
-//This project will no longer be maintained
+use colored::*;
 use std::io;
 use rand::seq::SliceRandom;
 use rand::thread_rng;
@@ -251,13 +250,13 @@ fn main() {
 	
 	let mut a_sentence = String::new();
 
-    println!("狗屁不通生成器");
+    println!("{}","狗屁不通生成器".bright_blue());
     thread::sleep(Duration::from_secs(1));
-    println!("可能造出来的句子毫无意义(把可能……去掉？)");
+    println!("{}","可能造出来的句子毫无意义(把可能……去掉？)".bright_blue());
 	thread::sleep(Duration::from_secs(1));
-	println!("至于语法……你就别管了");
+	println!("{}","至于语法……你就别管了".bright_blue());
     thread::sleep(Duration::from_secs(1));
-    println!("输入1/2/3开始生成,exit退出,输入4进行空格,s用于保存");
+    println!("{}","输入1/2/3开始生成,exit退出,输入4进行空格,s用于保存".bright_blue());
 
     loop {
         let mut rng = thread_rng();
@@ -291,22 +290,22 @@ fn main() {
         match input {
             "1" => {
 				let sentence = format!("{},{} {} {} {} {} {}",the_time,zhuyv1,zhuangyv1,feel1,weiyv1,binyv1,zhuangtai1);
-                println!("生成了句子: ");
-                println!("{}",sentence);
+                println!("{}","生成了句子: ".magenta());
+                println!("{}",sentence.green());
                 println!("   ");
                 a_sentence = sentence;
             }
 			"2" => {
 				let sentence = format!("{},{} {} {} {} {} {}",the_time,binyv1,zhuangyv1,feel1,weiyv1,zhuyv1,zhuangtai1);
-				println!("生成了句子:");
-				println!("{}",sentence);
+				println!("{}","生成了句子: ".magenta());
+				println!("{}",sentence.green());
 				println!("   ");
                 a_sentence = sentence;
 			}
 			"3" => {
                 let sentence = format!("{},{} {} {} {} {} {}",the_time,binyv1,zhuangtai1,zhuyv1,zhuangyv1,feel1,weiyv1);
-				println!("生成了句子");
-				println!("{}",sentence);
+				println!("{}","生成了句子: ".magenta());
+				println!("{}",sentence.green());
 				println!("   ");
                 a_sentence = sentence;
 			}
@@ -321,7 +320,7 @@ fn main() {
 			}
             "s" => {
                 if a_sentence.is_empty() {
-                    println!("你需要生成1个句子才能保存");
+                    println!("{}","你需要生成1个句子才能保存".red());
                 }
                 else {
                     let mut file = std::fs::OpenOptions::new()
@@ -331,16 +330,16 @@ fn main() {
                         .expect("打开失败");
 
                     writeln!(file,"{}",a_sentence).expect("写入失败");
-                    println!("已保存到 废话大赏.txt");
+                    println!("{}","已保存到 废话大赏.txt".green());
                 }
                 println!("    ");
             }
             "exit" => {
-                println!("已退出");
+                println!("{}","已退出".green());
                 break;
             }
             _ => {
-                println!("没有此条命令");
+                println!("{}","没有此条命令".red());
                 println!("   ");
                 println!("   ");
             }
